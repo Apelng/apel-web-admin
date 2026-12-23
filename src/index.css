@@ -7,37 +7,46 @@
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }
 
+  html { -webkit-text-size-adjust: 100%; }
+
   body {
     @apply bg-slate-50 text-slate-900 antialiased;
     font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
   }
 
-  ::-webkit-scrollbar        { width: 5px; height: 5px; }
+  ::selection { @apply bg-brand-100 text-brand-900; }
+
+  ::-webkit-scrollbar        { width: 8px; height: 8px; }
   ::-webkit-scrollbar-track  { background: transparent; }
-  ::-webkit-scrollbar-thumb  { @apply bg-slate-200 rounded-full; }
+  ::-webkit-scrollbar-thumb  { @apply bg-slate-200 rounded-full border-2 border-transparent bg-clip-content; }
   ::-webkit-scrollbar-thumb:hover { @apply bg-slate-300; }
 }
 
 @layer components {
-  .page-content {
-    @apply px-8 py-7;
+  /* Field label used by every form control */
+  .field-label {
+    @apply block text-[13px] font-medium text-slate-700;
+  }
+  .field-hint {
+    @apply text-xs text-slate-400 font-normal;
   }
 }
 
 /* TipTap editor */
 .tiptap {
-  @apply min-h-[320px] p-4 outline-none text-sm leading-relaxed;
+  @apply min-h-[320px] px-5 py-4 outline-none text-[15px] leading-relaxed;
 }
 .tiptap p.is-editor-empty:first-child::before {
   @apply text-slate-400 float-left h-0 pointer-events-none;
   content: attr(data-placeholder);
 }
-.tiptap h1 { @apply text-2xl font-bold mb-3 text-slate-900; }
-.tiptap h2 { @apply text-xl font-bold mb-2 text-slate-900; }
+.tiptap h1 { @apply text-2xl font-semibold tracking-tight mb-3 text-slate-900; }
+.tiptap h2 { @apply text-xl font-semibold tracking-tight mb-2 text-slate-900; }
 .tiptap h3 { @apply text-lg font-semibold mb-2 text-slate-800; }
 .tiptap p  { @apply mb-3 text-slate-700; }
 .tiptap ul { @apply list-disc pl-5 mb-3 text-slate-700; }
 .tiptap ol { @apply list-decimal pl-5 mb-3 text-slate-700; }
-.tiptap blockquote { @apply border-l-4 border-slate-200 pl-4 italic text-slate-500 mb-3; }
-.tiptap a  { @apply text-brand-600 underline; }
-.tiptap img { @apply rounded-xl max-w-full my-3; }
+.tiptap blockquote { @apply border-l-2 border-slate-300 pl-4 italic text-slate-500 mb-3; }
+.tiptap a  { @apply text-brand-700 underline underline-offset-2; }
+.tiptap img { @apply rounded-lg max-w-full my-3; }

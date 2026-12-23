@@ -38,13 +38,13 @@ function MemberCard({ member, siteId, onDelete, onUpdate }) {
         {/* Photo */}
         <div className="flex-shrink-0">
           <div
-            className="w-20 h-20 rounded-full bg-gray-100 overflow-hidden cursor-pointer relative group"
+            className="w-20 h-20 rounded-full bg-slate-100 overflow-hidden cursor-pointer relative group"
             onClick={() => fileRef.current.click()}
           >
             {data.photo ? (
               <img src={data.photo} alt={data.name} className="w-full h-full object-cover" />
             ) : (
-              <div className="w-full h-full flex items-center justify-center text-gray-300">
+              <div className="w-full h-full flex items-center justify-center text-slate-300">
                 <Upload className="h-6 w-6" />
               </div>
             )}
@@ -135,7 +135,8 @@ export default function Team() {
   return (
     <div>
       <PageHeader
-        title={`${site?.name} — Team`}
+        eyebrow={site?.name}
+        title="Team"
         subtitle={`${members.length} member${members.length !== 1 ? 's' : ''}`}
         actions={
           <Button onClick={addMember} loading={adding}>
@@ -144,11 +145,11 @@ export default function Team() {
         }
       />
 
-      <div className="px-8 py-6 flex flex-col gap-4 max-w-3xl">
+      <div className="px-5 sm:px-8 py-6 flex flex-col gap-4 max-w-3xl">
         {loading ? (
-          <p className="text-gray-400 text-sm">Loading team…</p>
+          <p className="text-slate-400 text-sm">Loading team…</p>
         ) : members.length === 0 ? (
-          <div className="text-center py-12 text-gray-400">
+          <div className="text-center py-12 text-slate-400">
             <p className="font-medium">No team members yet</p>
             <p className="text-sm mt-1">Click "Add Member" to get started</p>
           </div>

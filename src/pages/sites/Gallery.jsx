@@ -42,13 +42,13 @@ function CategoryBar({ categories, active, onSelect, onRename }) {
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-2 px-8 py-3 border-b border-slate-200 bg-white">
+    <div className="flex flex-wrap items-center gap-2 px-5 sm:px-8 py-3 border-b border-slate-200 bg-white">
       <button
         onClick={() => onSelect(null)}
         className={clsx(
           'px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all',
           active === null
-            ? 'bg-brand-600 text-white shadow-sm'
+            ? 'bg-slate-900 text-white'
             : 'bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-700'
         )}
       >
@@ -79,7 +79,7 @@ function CategoryBar({ categories, active, onSelect, onRename }) {
               className={clsx(
                 'flex items-center gap-1.5 pl-3.5 pr-2 py-1.5 rounded-xl text-xs font-semibold transition-all',
                 active === cat
-                  ? 'bg-brand-600 text-white shadow-sm'
+                  ? 'bg-slate-900 text-white'
                   : 'bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-700'
               )}
             >
@@ -130,7 +130,7 @@ function ImageCard({ image, siteId, selected, selectMode, onToggle, onDelete, on
       data-image-id={image.id}
       onClick={handleCardClick}
       className={clsx(
-        'group relative bg-white rounded-2xl border overflow-hidden transition-all duration-150',
+        'group relative bg-white rounded-xl border overflow-hidden transition-all duration-150',
         selectMode ? 'cursor-pointer' : '',
         selected
           ? 'border-brand-500 ring-2 ring-brand-500/30 shadow-md'
@@ -308,8 +308,8 @@ function UploadModal({ siteId, categories, onClose, onUploaded }) {
   }
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 flex items-center justify-center p-4 animate-fade-in">
-      <div className="bg-white rounded-3xl shadow-modal w-full max-w-lg animate-scale-in">
+    <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-40 flex items-center justify-center p-4 animate-fade-in">
+      <div className="bg-white rounded-xl shadow-modal w-full max-w-lg animate-scale-in">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
           <div>
@@ -324,7 +324,7 @@ function UploadModal({ siteId, categories, onClose, onUploaded }) {
         <div className="px-6 py-5 flex flex-col gap-5">
           {/* Category */}
           <div className="flex flex-col gap-2">
-            <label className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+            <label className="text-[13px] font-medium text-slate-700">
               Category <span className="text-slate-300 font-normal normal-case">(becomes a tab on the website)</span>
             </label>
             {!useNew && categories.length > 0 ? (
@@ -366,7 +366,7 @@ function UploadModal({ siteId, categories, onClose, onUploaded }) {
 
           {/* Year */}
           <div className="flex flex-col gap-2">
-            <label className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+            <label className="text-[13px] font-medium text-slate-700">
               Year <span className="text-slate-300 font-normal normal-case">(groups photos into year albums on the website)</span>
             </label>
             <div className="flex gap-2">
@@ -378,7 +378,7 @@ function UploadModal({ siteId, categories, onClose, onUploaded }) {
                   className={clsx(
                     'px-4 py-2 rounded-xl text-sm font-semibold border transition-all',
                     year === y
-                      ? 'bg-brand-600 text-white border-brand-600 shadow-sm'
+                      ? 'bg-slate-900 text-white border-slate-900'
                       : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
                   )}
                 >
@@ -400,7 +400,7 @@ function UploadModal({ siteId, categories, onClose, onUploaded }) {
             onDragLeave={() => setDragging(false)}
             onDrop={onDrop}
             className={clsx(
-              'flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed p-8 cursor-pointer transition-all',
+              'flex flex-col items-center gap-3 rounded-xl border border-dashed p-8 cursor-pointer transition-all',
               dragging
                 ? 'border-brand-500 bg-brand-50'
                 : files.length
@@ -408,7 +408,7 @@ function UploadModal({ siteId, categories, onClose, onUploaded }) {
                   : 'border-slate-200 hover:border-brand-400 hover:bg-slate-50'
             )}
           >
-            <div className={clsx('w-12 h-12 rounded-2xl flex items-center justify-center', files.length ? 'bg-emerald-100' : 'bg-slate-100')}>
+            <div className={clsx('w-12 h-12 rounded-xl flex items-center justify-center', files.length ? 'bg-emerald-100' : 'bg-slate-100')}>
               {files.length
                 ? <Layers className="h-6 w-6 text-emerald-600" />
                 : <ImageIcon className="h-6 w-6 text-slate-400" />
@@ -593,7 +593,8 @@ export default function Gallery() {
   return (
     <div className="flex flex-col min-h-full">
       <PageHeader
-        title={`${site?.name} — Gallery`}
+        eyebrow={site?.name}
+        title="Gallery"
         subtitle={`${images.length} image${images.length !== 1 ? 's' : ''} total${categories.length ? ` · ${categories.length} ${categories.length === 1 ? 'category' : 'categories'}` : ''}`}
         actions={
           <div className="flex items-center gap-2">
@@ -638,7 +639,7 @@ export default function Gallery() {
 
       {/* Year sub-tabs — only visible when inside a specific category */}
       {activeCategory !== null && availableYears.length > 0 && (
-        <div className="flex items-center gap-1.5 px-8 py-2 bg-slate-50 border-b border-slate-100">
+        <div className="flex items-center gap-1.5 px-5 sm:px-8 py-2 bg-slate-50 border-b border-slate-100">
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mr-2">Year</span>
           <button
             onClick={() => setActiveYear(null)}
@@ -669,12 +670,12 @@ export default function Gallery() {
       <div
         ref={gridRef}
         onMouseDown={onGridMouseDown}
-        className={clsx('px-8 py-6 flex-1', selBox && 'select-none')}
+        className={clsx('px-5 sm:px-8 py-6 flex-1', selBox && 'select-none')}
       >
         {loading ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-4 2xl:grid-cols-5 gap-4">
             {Array.from({ length: 12 }).map((_, i) => (
-              <div key={i} className="aspect-[4/3] rounded-2xl bg-slate-100 animate-pulse" />
+              <div key={i} className="aspect-[4/3] rounded-xl bg-slate-100 animate-pulse" />
             ))}
           </div>
 
@@ -682,9 +683,9 @@ export default function Gallery() {
           /* No images at all */
           <button
             onClick={() => setShowUpload(true)}
-            className="w-full flex flex-col items-center gap-4 rounded-3xl border-2 border-dashed border-slate-200 p-16 hover:border-brand-400 hover:bg-brand-50/30 transition-all text-center group"
+            className="w-full flex flex-col items-center gap-4 rounded-xl border border-dashed border-slate-200 p-16 hover:border-brand-400 hover:bg-brand-50/30 transition-all text-center group"
           >
-            <div className="w-16 h-16 rounded-2xl bg-slate-100 group-hover:bg-brand-100 flex items-center justify-center transition-colors">
+            <div className="w-16 h-16 rounded-xl bg-slate-100 group-hover:bg-brand-100 flex items-center justify-center transition-colors">
               <Upload className="h-7 w-7 text-slate-300 group-hover:text-brand-500 transition-colors" />
             </div>
             <div>
@@ -727,7 +728,7 @@ export default function Gallery() {
                     {catImgs.length > 8 && (
                       <button
                         onClick={() => { setActiveCategory(cat); setActiveYear(null) }}
-                        className="aspect-[4/3] rounded-2xl bg-slate-100 hover:bg-brand-50 flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-brand-600 transition-all"
+                        className="aspect-[4/3] rounded-xl bg-slate-100 hover:bg-brand-50 flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-brand-600 transition-all"
                       >
                         <span className="text-2xl font-bold">+{catImgs.length - 8}</span>
                         <span className="text-xs font-medium">more</span>
@@ -761,7 +762,7 @@ export default function Gallery() {
             {!selectMode && (
               <button
                 onClick={() => setShowUpload(true)}
-                className="aspect-[4/3] rounded-2xl border-2 border-dashed border-slate-200 flex flex-col items-center justify-center gap-1.5 text-slate-300 hover:border-brand-400 hover:text-brand-400 hover:bg-brand-50/30 transition-all"
+                className="aspect-[4/3] rounded-xl border border-dashed border-slate-200 flex flex-col items-center justify-center gap-1.5 text-slate-300 hover:border-brand-400 hover:text-brand-400 hover:bg-brand-50/30 transition-all"
               >
                 <Upload className="h-5 w-5" />
                 <span className="text-xs font-medium">Add more</span>

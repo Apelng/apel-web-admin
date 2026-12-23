@@ -16,7 +16,7 @@ function ToolbarBtn({ onClick, active, title, children }) {
       type="button"
       onMouseDown={e => { e.preventDefault(); onClick() }}
       title={title}
-      className={`p-1.5 rounded transition-colors ${active ? 'bg-brand-100 text-brand-700' : 'text-gray-600 hover:bg-gray-100'}`}
+      className={`p-1.5 rounded-md transition-colors ${active ? 'bg-brand-100 text-brand-700' : 'text-slate-600 hover:bg-slate-100'}`}
     >
       {children}
     </button>
@@ -64,23 +64,23 @@ export function RichEditor({ value, onChange, siteId }) {
   }
 
   return (
-    <div className="border border-gray-300 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-brand-500 focus-within:border-transparent">
+    <div className="border border-slate-200 rounded-lg overflow-hidden transition-colors focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-500/10">
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center gap-0.5 px-3 py-2 border-b border-gray-200 bg-gray-50">
+      <div className="flex flex-wrap items-center gap-0.5 px-2.5 py-1.5 border-b border-slate-100 bg-slate-50/70">
         <ToolbarBtn onClick={() => editor.chain().focus().toggleBold().run()} active={editor.isActive('bold')} title="Bold">
           <Bold className="h-4 w-4" />
         </ToolbarBtn>
         <ToolbarBtn onClick={() => editor.chain().focus().toggleItalic().run()} active={editor.isActive('italic')} title="Italic">
           <Italic className="h-4 w-4" />
         </ToolbarBtn>
-        <div className="w-px h-5 bg-gray-200 mx-1" />
+        <div className="w-px h-5 bg-slate-200 mx-1" />
         <ToolbarBtn onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()} active={editor.isActive('heading', { level: 2 })} title="Heading 2">
           <Heading2 className="h-4 w-4" />
         </ToolbarBtn>
         <ToolbarBtn onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()} active={editor.isActive('heading', { level: 3 })} title="Heading 3">
           <Heading3 className="h-4 w-4" />
         </ToolbarBtn>
-        <div className="w-px h-5 bg-gray-200 mx-1" />
+        <div className="w-px h-5 bg-slate-200 mx-1" />
         <ToolbarBtn onClick={() => editor.chain().focus().toggleBulletList().run()} active={editor.isActive('bulletList')} title="Bullet list">
           <List className="h-4 w-4" />
         </ToolbarBtn>
@@ -90,7 +90,7 @@ export function RichEditor({ value, onChange, siteId }) {
         <ToolbarBtn onClick={() => editor.chain().focus().toggleBlockquote().run()} active={editor.isActive('blockquote')} title="Blockquote">
           <Quote className="h-4 w-4" />
         </ToolbarBtn>
-        <div className="w-px h-5 bg-gray-200 mx-1" />
+        <div className="w-px h-5 bg-slate-200 mx-1" />
         <ToolbarBtn onClick={setLink} active={editor.isActive('link')} title="Insert link">
           <LinkIcon className="h-4 w-4" />
         </ToolbarBtn>
@@ -104,7 +104,7 @@ export function RichEditor({ value, onChange, siteId }) {
             <ImageIcon className="h-4 w-4" />
           )}
         </ToolbarBtn>
-        <div className="w-px h-5 bg-gray-200 mx-1" />
+        <div className="w-px h-5 bg-slate-200 mx-1" />
         <ToolbarBtn onClick={() => editor.chain().focus().undo().run()} title="Undo">
           <Undo className="h-4 w-4" />
         </ToolbarBtn>

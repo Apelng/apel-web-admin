@@ -1,12 +1,14 @@
-import { NavLink, useParams, useNavigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { NavLink, useParams } from 'react-router-dom'
 import { clsx } from 'clsx'
 import { SITES } from '@/lib/sites'
 import { useAuth } from '@/context/AuthContext'
 import {
   LayoutDashboard, Image, FileText, Users, Settings,
-  LogOut, ChevronRight, Globe, ExternalLink, Megaphone,
+  LogOut, ChevronRight, Globe, Megaphone, X,
 } from 'lucide-react'
-import { useState } from 'react'
+
+export const LOGO = 'https://res.cloudinary.com/dfbyxhi5n/image/upload/v1780271656/favicon_cpxutb.png'
 
 const siteNav = [
   { to: 'blog',    label: 'Blog',    icon: FileText,  feature: 'blog' },
@@ -16,42 +18,44 @@ const siteNav = [
   { to: 'popups',  label: 'Popups',  icon: Megaphone, feature: 'popups' },
 ]
 
+const linkClass = ({ isActive }) => clsx(
+  'flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] font-medium transition-colors',
+  isActive
+    ? 'bg-slate-100 text-slate-900'
+    : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
+)
+
 function SiteSection({ site }) {
-  const { siteId }  = useParams()
-  const isActive    = siteId === site.id
+  const { siteId } = useParams()
+  const isActive   = siteId === site.id
   const [open, setOpen] = useState(isActive)
+
+  // Opening a site from the dashboard should reveal its menu.
+  useEffect(() => { if (isActive) setOpen(true) }, [isActive])
 
   return (
     <div>
       <button
         onClick={() => setOpen(o => !o)}
+        aria-expanded={open}
         className={clsx(
-          'w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150',
-          isActive
-            ? 'bg-white/10 text-white'
-            : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'
+          'w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] font-medium transition-colors',
+          isActive ? 'text-slate-900' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
         )}
       >
-        <site.Icon className="h-4 w-4 flex-shrink-0" />
+        <span className={clsx('h-5 w-5 rounded-md flex items-center justify-center flex-shrink-0', site.iconBg, site.iconText)}>
+          <site.Icon className="h-3 w-3" />
+        </span>
         <span className="flex-1 text-left truncate">{site.name}</span>
-        <ChevronRight className={clsx('h-3.5 w-3.5 transition-transform duration-200 flex-shrink-0', open && 'rotate-90')} />
+        <ChevronRight className={clsx('h-3.5 w-3.5 text-slate-300 transition-transform duration-200 flex-shrink-0', open && 'rotate-90')} />
       </button>
 
       {open && (
-        <div className="mt-0.5 ml-3 pl-3 border-l border-white/10 flex flex-col gap-0.5 py-0.5">
+        <div className="mt-0.5 ml-[18px] pl-2.5 border-l border-slate-200 flex flex-col gap-0.5 py-0.5">
           {siteNav
             .filter(n => site.features.includes(n.feature))
             .map(n => (
-              <NavLink
-                key={n.to}
-                to={`/sites/${site.id}/${n.to}`}
-                className={({ isActive }) => clsx(
-                  'flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all',
-                  isActive
-                    ? 'bg-brand-600 text-white shadow-sm'
-                    : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'
-                )}
-              >
+              <NavLink key={n.to} to={`/sites/${site.id}/${n.to}`} className={linkClass}>
                 <n.icon className="h-3.5 w-3.5 flex-shrink-0" />
                 {n.label}
               </NavLink>
@@ -62,80 +66,80 @@ function SiteSection({ site }) {
   )
 }
 
-export function Sidebar() {
+export function Sidebar({ open, onClose }) {
   const { logout, user } = useAuth()
 
   return (
-    <aside className="w-[240px] bg-sidebar-bg flex flex-col min-h-screen flex-shrink-0">
-      {/* Logo */}
-      <div className="px-5 py-5 border-b border-sidebar-border">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 bg-white rounded-xl flex items-center justify-center shadow-lg flex-shrink-0 p-1">
-            <img src="https://res.cloudinary.com/dfbyxhi5n/image/upload/v1780271656/favicon_cpxutb.png" alt="Apel" className="w-full h-full object-contain" />
-          </div>
-          <div className="min-w-0">
-            <p className="text-sm font-semibold text-white leading-none">Apel Admin</p>
-            <p className="text-xs text-slate-500 mt-0.5">Content Manager</p>
-          </div>
-        </div>
-      </div>
+    <>
+      {/* Mobile: dimmed backdrop. Intentionally NOT clickable — the drawer closes with its X button. */}
+      {open && <div className="fixed inset-0 z-30 bg-slate-900/30 lg:hidden animate-fade-in" aria-hidden="true" />}
 
-      {/* Nav */}
-      <nav className="flex-1 px-3 py-4 flex flex-col gap-0.5 overflow-y-auto">
-        <NavLink
-          to="/dashboard"
-          className={({ isActive }) => clsx(
-            'flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-all',
-            isActive
-              ? 'bg-brand-600 text-white shadow-sm'
-              : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'
-          )}
-        >
-          <LayoutDashboard className="h-4 w-4 flex-shrink-0" />
-          Dashboard
-        </NavLink>
-
-        <p className="px-3 pt-5 pb-2 text-[10px] font-semibold text-slate-600 uppercase tracking-widest">
-          Websites
-        </p>
-
-        {SITES.map(site => <SiteSection key={site.id} site={site} />)}
-
-        <div className="mt-auto pt-3">
-          <NavLink
-            to="/settings"
-            className={({ isActive }) => clsx(
-              'flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-all',
-              isActive
-                ? 'bg-brand-600 text-white shadow-sm'
-                : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'
-            )}
-          >
-            <Settings className="h-4 w-4 flex-shrink-0" />
-            Settings
-          </NavLink>
-        </div>
-      </nav>
-
-      {/* User footer */}
-      <div className="px-3 py-3 border-t border-sidebar-border">
-        <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 transition-colors group">
-          <div className="w-8 h-8 rounded-lg bg-brand-600/20 border border-brand-500/30 flex items-center justify-center text-brand-400 text-xs font-bold flex-shrink-0">
-            {user?.email?.[0]?.toUpperCase()}
-          </div>
-          <div className="flex-1 min-w-0">
-            <p className="text-xs font-medium text-slate-300 truncate">{user?.email}</p>
-            <p className="text-[10px] text-slate-600">Administrator</p>
+      <aside
+        className={clsx(
+          'fixed lg:sticky top-0 left-0 z-40 h-screen w-[256px] flex-shrink-0 flex flex-col',
+          'bg-white border-r border-slate-200/80 transition-transform duration-200',
+          open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+        )}
+      >
+        {/* Brand */}
+        <div className="h-14 px-4 flex items-center justify-between flex-shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <img src={LOGO} alt="Apel" className="h-7 w-7 object-contain flex-shrink-0" />
+            <div className="min-w-0 leading-tight">
+              <p className="text-sm font-semibold text-slate-900 tracking-tight">Apel Admin</p>
+            </div>
           </div>
           <button
-            onClick={logout}
-            title="Sign out"
-            className="text-slate-600 hover:text-red-400 transition-colors opacity-0 group-hover:opacity-100"
+            onClick={onClose}
+            aria-label="Close menu"
+            className="lg:hidden p-1.5 -mr-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100"
           >
-            <LogOut className="h-4 w-4" />
+            <X className="h-4 w-4" />
           </button>
         </div>
-      </div>
-    </aside>
+
+        {/* Nav */}
+        <nav className="flex-1 px-3 pt-2 pb-3 flex flex-col gap-0.5 overflow-y-auto">
+          <NavLink to="/dashboard" className={linkClass}>
+            <LayoutDashboard className="h-4 w-4 flex-shrink-0" />
+            Dashboard
+          </NavLink>
+
+          <p className="px-2.5 pt-6 pb-1.5 text-[11px] font-medium text-slate-400">Websites</p>
+
+          <div className="flex flex-col gap-0.5">
+            {SITES.map(site => <SiteSection key={site.id} site={site} />)}
+          </div>
+
+          <div className="mt-auto pt-4">
+            <NavLink to="/settings" className={linkClass}>
+              <Settings className="h-4 w-4 flex-shrink-0" />
+              Settings
+            </NavLink>
+          </div>
+        </nav>
+
+        {/* Account */}
+        <div className="p-3 border-t border-slate-200/80">
+          <div className="flex items-center gap-2.5 px-2 py-1.5">
+            <div className="w-7 h-7 rounded-full bg-slate-900 text-white flex items-center justify-center text-[11px] font-semibold flex-shrink-0">
+              {user?.email?.[0]?.toUpperCase()}
+            </div>
+            <div className="flex-1 min-w-0 leading-tight">
+              <p className="text-xs font-medium text-slate-700 truncate">{user?.email}</p>
+              <p className="text-[11px] text-slate-400">Administrator</p>
+            </div>
+            <button
+              onClick={logout}
+              title="Sign out"
+              aria-label="Sign out"
+              className="p-1.5 rounded-md text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors"
+            >
+              <LogOut className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      </aside>
+    </>
   )
 }

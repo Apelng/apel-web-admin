@@ -55,8 +55,8 @@ function PageSection({ pageId, fields, data, siteId, onSaved }) {
           onClick={() => setOpen(o => !o)}
           className="w-full flex items-center justify-between"
         >
-          <span className="font-medium text-gray-800 capitalize">{pageId} page</span>
-          {open ? <ChevronUp className="h-4 w-4 text-gray-400" /> : <ChevronDown className="h-4 w-4 text-gray-400" />}
+          <span className="font-medium text-slate-800 capitalize">{pageId} page</span>
+          {open ? <ChevronUp className="h-4 w-4 text-slate-400" /> : <ChevronDown className="h-4 w-4 text-slate-400" />}
         </button>
       </CardHeader>
       {open && (
@@ -110,11 +110,12 @@ export default function Pages() {
   return (
     <div>
       <PageHeader
-        title={`${site?.name} — Pages`}
+        eyebrow={site?.name}
+        title="Pages"
         subtitle="Edit text content for each page"
       />
 
-      <div className="px-8 py-6 flex flex-col gap-4 max-w-3xl">
+      <div className="px-5 sm:px-8 py-6 flex flex-col gap-4 max-w-3xl">
         {Object.entries(PAGE_TEMPLATES).map(([pageId, fields]) => (
           <PageSection
             key={pageId}
