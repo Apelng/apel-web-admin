@@ -5,7 +5,7 @@ import { SITES } from '@/lib/sites'
 import { useAuth } from '@/context/AuthContext'
 import {
   LayoutDashboard, Image, FileText, Users, Settings,
-  LogOut, ChevronRight, Globe, Megaphone, X,
+  LogOut, ChevronRight, Globe, Megaphone, X, Briefcase,
 } from 'lucide-react'
 
 export const LOGO = 'https://res.cloudinary.com/dfbyxhi5n/image/upload/v1780271656/favicon_cpxutb.png'
@@ -13,6 +13,7 @@ export const LOGO = 'https://res.cloudinary.com/dfbyxhi5n/image/upload/v17802716
 const siteNav = [
   { to: 'blog',    label: 'Blog',    icon: FileText,  feature: 'blog' },
   { to: 'gallery', label: 'Gallery', icon: Image,     feature: 'gallery' },
+  { to: 'clients', label: 'Clients', icon: Briefcase, feature: 'clients' },
   { to: 'pages',   label: 'Pages',   icon: Globe,     feature: 'pages' },
   { to: 'team',    label: 'Team',    icon: Users,     feature: 'team' },
   { to: 'popups',  label: 'Popups',  icon: Megaphone, feature: 'popups' },

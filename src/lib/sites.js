@@ -35,7 +35,7 @@ export const SITES = [
     Icon:     ClipboardList,
     iconBg:   'bg-violet-50',
     iconText: 'text-violet-600',
-    features: ['pages', 'team', 'popups'],
+    features: ['clients', 'pages', 'team', 'popups'],
   },
   {
     id:       'asset',

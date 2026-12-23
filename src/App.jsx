@@ -11,6 +11,8 @@ import Gallery    from '@/pages/sites/Gallery'
 import Pages      from '@/pages/sites/Pages'
 import Team       from '@/pages/sites/Team'
 import Popups     from '@/pages/sites/Popups'
+import Clients    from '@/pages/sites/Clients'
+import ClientEditor from '@/pages/sites/ClientEditor'
 
 function RequireAuth({ children }) {
   const { user, loading } = useAuth()
@@ -56,6 +58,10 @@ export default function App() {
           </Route>
           <Route path="gallery" element={<RequireFeature feature="gallery" />}>
             <Route index element={<Gallery />} />
+          </Route>
+          <Route path="clients" element={<RequireFeature feature="clients" />}>
+            <Route index element={<Clients />} />
+            <Route path=":clientId" element={<ClientEditor />} />
           </Route>
           <Route path="pages" element={<RequireFeature feature="pages" />}>
             <Route index element={<Pages />} />

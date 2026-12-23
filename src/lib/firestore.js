@@ -161,3 +161,85 @@ export async function setActivePopup(siteId, activeId) {
   })
   return batch.commit()
 }
+
+// ─── clients ─────────────────────────────────────────────────────────────────
+// sites/<site>/clients/<slug>        one company. The document id IS its web address
+//                                    (client.html?c=<slug>), so it never changes.
+// sites/<site>/clientDocs/<auto id>  one downloadable file, linked by clientId (= the slug).
+
+export async function getClients(siteId) {
+  const list = snaps(await getDocs(siteCol(siteId, 'clients')))
+  return list.sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), undefined, { sensitivity: 'base' }))
+}
+
+export async function getClient(siteId, clientId) {
+  return snap(await getDoc(siteDoc(siteId, 'clients', clientId)))
+}
+
+export async function createClient(siteId, clientId, data) {
+  const ref = siteDoc(siteId, 'clients', clientId)
+  if ((await getDoc(ref)).exists()) throw new Error('exists')
+  return setDoc(ref, { ...data, createdAt: serverTimestamp(), updatedAt: serverTimestamp() })
+}
+
+export async function updateClient(siteId, clientId, data) {
+  return updateDoc(siteDoc(siteId, 'clients', clientId), { ...data, updatedAt: serverTimestamp() })
+}
+
+// Removes the company and every file record that belongs to it.
+// (The uploaded files themselves stay in Cloudinary.)
+export async function deleteClient(siteId, clientId) {
+  const files = await getClientDocs(siteId, clientId)
+  const refs  = [...files.map(f => siteDoc(siteId, 'clientDocs', f.id)), siteDoc(siteId, 'clients', clientId)]
+  for (let i = 0; i < refs.length; i += 400) {
+    const batch = writeBatch(db)
+    refs.slice(i, i + 400).forEach(r => batch.delete(r))
+    await batch.commit()
+  }
+}
+
+// Adds the clients in `seeds` that are not there yet. Returns how many were added.
+export async function importClients(siteId, seeds) {
+  const have  = new Set((await getClients(siteId)).map(c => c.id))
+  const toAdd = seeds.filter(s => !have.has(s.id))
+  for (let i = 0; i < toAdd.length; i += 400) {
+    const batch = writeBatch(db)
+    toAdd.slice(i, i + 400).forEach(({ id, ...data }) => {
+      batch.set(siteDoc(siteId, 'clients', id), {
+        ...data, published: true, createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
+      })
+    })
+    await batch.commit()
+  }
+  return toAdd.length
+}
+
+export async function getClientDocs(siteId, clientId) {
+  const q = query(siteCol(siteId, 'clientDocs'), where('clientId', '==', clientId))
+  return snaps(await getDocs(q))
+}
+
+// Every file for every client — used for the "N files" counts on the clients list.
+export async function getAllClientDocs(siteId) {
+  return snaps(await getDocs(siteCol(siteId, 'clientDocs')))
+}
+
+// items: [{ category, year, title, fileUrl, fileName, size }]. Returns the saved records.
+export async function addClientDocs(siteId, clientId, items) {
+  const batch = writeBatch(db)
+  const refs  = items.map(item => {
+    const ref = doc(siteCol(siteId, 'clientDocs'))
+    batch.set(ref, { ...item, clientId, createdAt: serverTimestamp() })
+    return ref
+  })
+  await batch.commit()
+  return items.map((item, i) => ({ id: refs[i].id, clientId, ...item }))
+}
+
+export async function updateClientDoc(siteId, docId, data) {
+  return updateDoc(siteDoc(siteId, 'clientDocs', docId), data)
+}
+
+export async function deleteClientDoc(siteId, docId) {
+  return deleteDoc(siteDoc(siteId, 'clientDocs', docId))
+}

@@ -3,12 +3,13 @@ import { useNavigate } from 'react-router-dom'
 import { SITES } from '@/lib/sites'
 import { getPopups } from '@/lib/firestore'
 import { PageHeader } from '@/components/layout/PageHeader'
-import { FileText, Image, Globe, Users, Megaphone, ArrowUpRight } from 'lucide-react'
+import { FileText, Image, Globe, Users, Megaphone, Briefcase, ArrowUpRight } from 'lucide-react'
 import { clsx } from 'clsx'
 
 const sections = [
   { key: 'blog',    label: 'Blog',    icon: FileText },
   { key: 'gallery', label: 'Gallery', icon: Image },
+  { key: 'clients', label: 'Clients', icon: Briefcase },
   { key: 'pages',   label: 'Pages',   icon: Globe },
   { key: 'team',    label: 'Team',    icon: Users },
   { key: 'popups',  label: 'Popups',  icon: Megaphone },
